@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Shop</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f1f3f6;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2874f0;
+  color: white;
+  padding: 10px 20px;
+}
+
+header input {
+  width: 40%;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+.cart {
+  font-weight: bold;
+}
+
+/* PRODUCTS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+button {
+  background: #ff9f00;
+  border: none;
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+  color: white;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>MyShop</h2>
+  <input type="text" id="search" placeholder="Search products..." onkeyup="searchProduct()">
+  <div class="cart">🛒 ₹<span id="total">0</span></div>
+</header>
+
+<div class="products" id="productList">
+
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/61CGHv6kmWL._SX522_.jpg">
+    <h3>Headphones</h3>
+    <p>₹1000</p>
+    <button onclick="addToCart(1000)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/71pWzhdJNwL._UY500_.jpg">
+    <h3>Shoes</h3>
+    <p>₹2000</p>
+    <button onclick="addToCart(2000)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/61ZjlBOp+rL._SX679_.jpg">
+    <h3>Watch</h3>
+    <p>₹1500</p>
+    <button onclick="addToCart(1500)">Add to Cart</button>
+  </div>
+  <div class="card"
+  <img src="https://m.media-amazon.com/images/I/61LtuGzXeaL._SX679_.jpg">
+  <h3>mouse</h3>
+   <button onclick="addToCart(1500)">Add to Cart</button>
+    </div>
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/61KNJav3S9L._SX679_.jpg">
+    <h3>Bluetooth Earbuds</h3>
+    <p>₹1500</p>
+    <button onclick="addToCart(1500)">Add to Cart</button>
+  </div>
+  <div class="card">
+    <img src="https://m.media-amazon.com/images/I/71KcV6pM0nL._SX679_.jpg">
+    <h3>Smart TV</h3>
+    <p>30000</p>
+    <button onclick="addToCart(1500)">Add to Cart</button>
+  </div>
+</div>
+
+<script>
+<script>
+let products = [
+  {
+    name: "Headphones",
+    price: 1000,
+    image: "https://m.media-amazon.com/images/I/61CGHv6kmWL._SX522_.jpg"
+  },
+  {
+    name: "Shoes",
+    price: 2000,
+    image: "https://m.media-amazon.com/images/I/71pWzhdJNwL._UY500_.jpg"
+  },
+  {
+    name: "Watch",
+    price: 1500,
+    image: "https://m.media-amazon.com/images/I/61ZjlBOp+rL._SX679_.jpg"
+  },
+  {
+    name: "Smartphone",
+    price: 12000,
+    image: "https://m.media-amazon.com/images/I/71geVdy6-OS._SX679_.jpg"
+  },
+  {
+    name: "Laptop",
+    price: 45000,
+    image: "https://m.media-amazon.com/images/I/71jG+e7roXL._SX679_.jpg"
+  }
+];
+
+let container = document.getElementById("productList");
+
+products.forEach(p => {
+  container.innerHTML += `
+    <div class="card" onclick="viewProduct('${p.name}',${p.price},'${p.image}')">
+      <img src="${p.image}">
+      <h3>${p.name}</h3>
+      <p>₹${p.price}</p>
+      <button onclick="addToCart(${p.price}); event.stopPropagation();">Add to Cart</button>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
